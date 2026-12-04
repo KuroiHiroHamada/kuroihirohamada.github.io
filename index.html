@@ -71,6 +71,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3
 .pj p{margin:0;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;background:#202024;border-radius:999px;padding:4px 10px}
 .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--y)}
+.pj{position:relative}
+.pj.soon{cursor:default}.pj.soon:hover{transform:none;border-color:var(--ln)}
+.pj.soon .art{filter:saturate(.55) brightness(.8)}
+.pj.soon .go{color:var(--mut)}
+.badge{position:absolute;top:16px;left:16px;z-index:2;background:var(--y);color:#0d0d0d;font-weight:800;font-size:14px;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 /* CWA art */
 .a1{background:#0b6b3a}
 .a1 i{position:absolute;top:50%;left:50%;width:96px;aspect-ratio:9/16;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
@@ -128,8 +133,8 @@ const PROJECTS=[
   {name:'CWA Wrapped',url:'https://kuroihirohamada.github.io/cwa-wrapped/',art:'a1',
    blurb:'Spotify Wrapped, but for your university results. Upload your slip and get your year as a story: top courses, eras, grade aura and a card for your WhatsApp status.',
    tags:['KNUST · UG · UCC · UEW · Nigeria','Reads PDFs & screenshots','Results stay on your phone']},
-  {name:'OLF Website',url:'https://kuroihirohamada.github.io/olf-website/',art:'a2',
-   blurb:'A full business website for One Life Business Consultants, a cargo and logistics company in Istanbul, with 3D prefab house tours, an online shop and hotel booking.',
+  {name:'OLF Website',url:'https://kuroihirohamada.github.io/olf-website/',art:'a2',status:'building',   // when it's finished, change 'building' to 'live'
+   blurb:'A full business website for One Life Business Consultants, a cargo and logistics company in Istanbul: 3D prefab house tours, an online shop and hotel booking. Currently in development.',
    tags:['3D house viewer','Shop & hotel booking','Admin panel, no code needed']}
 ];
 /* ================================= */
@@ -154,7 +159,8 @@ const ART={
     <g transform="translate(250,128)"><rect width="120" height="44" rx="3" fill="#f6c400"/><g stroke="#b88f00" stroke-width="3"><line x1="15" y1="6" x2="15" y2="38"/><line x1="35" y1="6" x2="35" y2="38"/><line x1="55" y1="6" x2="55" y2="38"/><line x1="75" y1="6" x2="75" y2="38"/><line x1="95" y1="6" x2="95" y2="38"/></g></g>
     <g fill="none" stroke="#7fb3e0" stroke-width="1.5" opacity=".6"><path d="M40 40 h40 M60 30 v20"/><path d="M380 150 l-12 0"/></g>
   </svg></div>`};
-$('grid').innerHTML=PROJECTS.map(p=>`<a class="pj" href="${esc(p.url)}" target="_blank" rel="noopener">${ART[p.art]||''}<div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="go">Open project →</span></div></a>`).join('');
+$('grid').innerHTML=PROJECTS.map(p=>{const soon=p.status==='building',inner=`${ART[p.art]||''}${soon?'<span class="badge">In development</span>':''}<div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="go">${soon?'Coming soon':'Open project →'}</span></div>`;
+  return soon?`<div class="pj soon" aria-label="${esc(p.name)}, in development">${inner}</div>`:`<a class="pj" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`}).join('');
 const firstSocial=['instagram','linkedin','tiktok'].map(k=>LINKS[k]).find(ok);
 const hire=$('hire'),h=ok(HIRE)?HIRE:firstSocial;
 if(h){hire.href=h;hire.target='_blank';hire.rel='noopener'}else{hire.setAttribute('aria-disabled','true');hire.textContent='Contact links coming soon'}
