@@ -86,8 +86,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3
 .a1 .dots{position:absolute;inset:auto 0 14px;display:flex;justify-content:center;gap:6px}
 .a1 .dots u{width:10px;height:10px;border-radius:50%;text-decoration:none}
 /* OLF art */
-.a2{background:linear-gradient(#1c3550,#0f1f30)}
-.a2 svg{position:absolute;inset:0;width:100%;height:100%}
+.a2{background:var(--ln);display:grid;grid-template:repeat(3,minmax(0,1fr))/2fr 1fr;gap:3px}
+.a2 img{display:block;width:100%;height:100%;object-fit:cover}
+.a2 img:first-child{grid-row:1/-1}
+.a2 img:nth-child(n+3){object-position:left}
 </style>
 <main class="work">
   <div class="wrap">
@@ -133,9 +135,9 @@ const PROJECTS=[
   {name:'CWA Wrapped',url:'https://kuroihirohamada.github.io/cwa-wrapped/',art:'a1',
    blurb:'Spotify Wrapped, but for your university results. Upload your slip and get your year as a story: top courses, eras, grade aura and a card for your WhatsApp status.',
    tags:['KNUST · UG · UCC · UEW · Nigeria','Reads PDFs & screenshots','Results stay on your phone']},
-  {name:'OLF Website',url:'https://kuroihirohamada.github.io/olf-website/',art:'a2',status:'building',   // when it's finished, change 'building' to 'live'
-   blurb:'A full business website for One Life Business Consultants, a cargo and logistics company in Istanbul: 3D prefab house tours, an online shop and hotel booking. Currently in development.',
-   tags:['3D house viewer','Shop & hotel booking','Admin panel, no code needed']}
+  {name:'One Life Business Consultants (OLF)',url:'https://kuroihirohamada.github.io/olf-website/',art:'a2',status:'live',
+   blurb:'A business website for a cargo and logistics company in Istanbul.',
+   tags:['3D prefab house viewer','Multi-section shop','Tours & hotel pages','No-code admin panel','Free static hosting']}
 ];
 /* ================================= */
 const $=id=>document.getElementById(id);
@@ -150,15 +152,12 @@ const ok=u=>/^https:\/\//.test(u)||/^mailto:/.test(u);
 $('soc').innerHTML=Object.keys(NAME).map(k=>ok(LINKS[k])?`<a href="${esc(LINKS[k])}" target="_blank" rel="noopener">${ICON[k]}${NAME[k]}</a>`:`<span>${ICON[k]}${NAME[k]}<small>Coming soon</small></span>`).join('');
 const ART={
   a1:'<div class="art a1"><i class="p1"></i><i class="p2"></i><i class="p3"><b>68.41</b><small>First up: your #1 course</small></i><div class="dots"><u style="background:#0b6b3a;outline:2px solid #fff"></u><u style="background:#1b2a78"></u><u style="background:#2e2d88"></u><u style="background:#1e30a8"></u><u style="background:#008751"></u></div></div>',
-  a2:`<div class="art a2"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="330" cy="50" r="22" fill="#f6c400" opacity=".9"/>
-    <path d="M0 175 L400 175 L400 220 L0 220Z" fill="#0b1622"/>
-    <g transform="translate(70,70)"><polygon points="0,60 90,30 180,60 90,90" fill="#e9eef3"/><polygon points="0,60 90,90 90,150 0,120" fill="#c9d3dc"/><polygon points="90,90 180,60 180,120 90,150" fill="#aab8c5"/>
-      <polygon points="-6,58 90,26 186,58 90,22" fill="#e0302a"/><polygon points="90,22 186,58 186,64 90,30" fill="#a8221d"/>
-      <rect x="22" y="88" width="22" height="18" fill="#7fb3e0" transform="skewY(18)"/><rect x="118" y="62" width="22" height="18" fill="#5f97c8" transform="skewY(-18)"/><rect x="146" y="52" width="16" height="34" fill="#4a3a2a" transform="skewY(-18)"/></g>
-    <g transform="translate(250,128)"><rect width="120" height="44" rx="3" fill="#f6c400"/><g stroke="#b88f00" stroke-width="3"><line x1="15" y1="6" x2="15" y2="38"/><line x1="35" y1="6" x2="35" y2="38"/><line x1="55" y1="6" x2="55" y2="38"/><line x1="75" y1="6" x2="75" y2="38"/><line x1="95" y1="6" x2="95" y2="38"/></g></g>
-    <g fill="none" stroke="#7fb3e0" stroke-width="1.5" opacity=".6"><path d="M40 40 h40 M60 30 v20"/><path d="M380 150 l-12 0"/></g>
-  </svg></div>`};
+  a2:`<div class="art a2">
+    <img src="images/olf/house-3d.webp" width="800" height="467" loading="lazy" decoding="async" alt="OLF 3D viewer showing the outside of a prefab house with a red roof">
+    <img src="images/olf/house-inside.webp" width="480" height="218" loading="lazy" decoding="async" alt="Walking through the furnished living room of a prefab house in 3D">
+    <img src="images/olf/shop.webp" width="480" height="258" loading="lazy" decoding="async" alt="OLF shop page with clothing and building materials sections">
+    <img src="images/olf/tours.webp" width="480" height="258" loading="lazy" decoding="async" alt="OLF tours page with Istanbul and Cappadocia destinations">
+  </div>`};
 $('grid').innerHTML=PROJECTS.map(p=>{const soon=p.status==='building',inner=`${ART[p.art]||''}${soon?'<span class="badge">In development</span>':''}<div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="go">${soon?'Coming soon':'Open project →'}</span></div>`;
   return soon?`<div class="pj soon" aria-label="${esc(p.name)}, in development">${inner}</div>`:`<a class="pj" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`}).join('');
 const firstSocial=['instagram','linkedin','tiktok'].map(k=>LINKS[k]).find(ok);
