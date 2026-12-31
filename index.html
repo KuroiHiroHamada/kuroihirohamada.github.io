@@ -90,6 +90,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3
 .a2 img{display:block;width:100%;height:100%;object-fit:cover}
 .a2 img:first-child{grid-row:1/-1}
 .a2 img:nth-child(n+3){object-position:left}
+/* De'Bug art */
+.a3{background:linear-gradient(#3a2f78,#1d1845)}
+.a3 svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
 <main class="work">
   <div class="wrap">
@@ -137,7 +140,10 @@ const PROJECTS=[
    tags:['KNUST · UG · UCC · UEW · Nigeria','Reads PDFs & screenshots','Results stay on your phone']},
   {name:'One Life Business Consultants (OLF)',url:'https://kuroihirohamada.github.io/olf-website/',art:'a2',status:'live',
    blurb:'A business website for a cargo and logistics company in Istanbul.',
-   tags:['3D prefab house viewer','Multi-section shop','Tours & hotel pages','No-code admin panel','Free static hosting']}
+   tags:['3D prefab house viewer','Multi-section shop','Tours & hotel pages','No-code admin panel','Free static hosting']},
+  {name:"De'Bug",url:'',art:'a3',status:'building',   // when it's finished, add the link and change 'building' to 'live'
+   blurb:'A rubber duck that helps you debug by asking questions, not by handing you the answer. Currently in development.',
+   tags:['Rubber duck debugging','Asks the right questions']}
 ];
 /* ================================= */
 const $=id=>document.getElementById(id);
@@ -157,7 +163,21 @@ const ART={
     <img src="images/olf/house-inside.webp" width="480" height="218" loading="lazy" decoding="async" alt="Walking through the furnished living room of a prefab house in 3D">
     <img src="images/olf/shop.webp" width="480" height="258" loading="lazy" decoding="async" alt="OLF shop page with clothing and building materials sections">
     <img src="images/olf/tours.webp" width="480" height="258" loading="lazy" decoding="async" alt="OLF tours page with Istanbul and Cappadocia destinations">
-  </div>`};
+  </div>`,
+  a3:`<div class="art a3"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 188 H400 V220 H0Z" fill="#120f2e"/>
+    <path d="M76 138 C62 128 66 112 78 108 C88 128 112 134 138 130 L190 138 C214 150 210 192 176 196 H122 C88 196 70 170 76 138Z" fill="#f6c400"/>
+    <circle cx="172" cy="104" r="43" fill="#ffd632"/>
+    <path d="M104 150 C122 142 150 146 160 160 C148 180 116 180 104 150Z" fill="#dba900"/>
+    <path d="M207 104 C222 98 240 104 248 113 C238 119 222 121 208 119Z" fill="#ff8a1f"/><path d="M208 119 C220 121 232 120 240 118 C232 128 216 130 206 125Z" fill="#d96a0c"/>
+    <path d="M170 74 Q184 64 198 73" fill="none" stroke="#7a5c00" stroke-width="4" stroke-linecap="round"/>
+    <path d="M180 116 C168 140 186 150 172 170" fill="none" stroke="#fff3bf" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/>
+    <circle cx="188" cy="98" r="20" fill="#eaf6ff" stroke="#8a5a00" stroke-width="5"/><circle cx="194" cy="101" r="9" fill="#15122e"/><circle cx="197" cy="97" r="3" fill="#fff"/>
+    <path d="M176 92 Q180 84 188 83" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M250 134 L272 150" stroke="#fff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round" opacity=".7"/>
+    <g transform="translate(302,170)"><g fill="none" stroke="#0a0818" stroke-width="4" stroke-linecap="round"><path d="M-14 8 L-20 18 M0 10 V19 M14 8 L20 18"/><path d="M-24 -8 Q-30 -22 -38 -20 M-20 -11 Q-20 -26 -27 -29"/></g>
+      <circle cx="-22" cy="-1" r="11" fill="#0a0818"/><circle cx="-26" cy="-3" r="3" fill="#fff"/><path d="M-20 10 A24 24 0 0 1 28 10Z" fill="#e0302a"/><path d="M4 -14 V10" stroke="#0a0818" stroke-width="2.5"/><circle cx="-7" cy="0" r="4" fill="#0a0818"/><circle cx="15" cy="0" r="4" fill="#0a0818"/></g>
+  </svg></div>`};
 $('grid').innerHTML=PROJECTS.map(p=>{const soon=p.status==='building',inner=`${ART[p.art]||''}${soon?'<span class="badge">In development</span>':''}<div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="go">${soon?'Coming soon':'Open project →'}</span></div>`;
   return soon?`<div class="pj soon" aria-label="${esc(p.name)}, in development">${inner}</div>`:`<a class="pj" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`}).join('');
 const firstSocial=['instagram','linkedin','tiktok'].map(k=>LINKS[k]).find(ok);
